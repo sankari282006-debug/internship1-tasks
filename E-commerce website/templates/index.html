@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Catalog - ShopEasy{% endblock %}
+{% block content %}
+
+<form class="filter-bar" method="GET" action="{{ url_for('index') }}">
+    <input type="text" name="q" placeholder="Search products..." value="{{ search }}">
+    <select name="category" onchange="this.form.submit()">
+        <option value="">All Categories</option>
+        {% for c in categories %}
+            <option value="{{ c.category }}" {% if c.category == selected_category %}selected{% endif %}>
+                {{ c.category }}
+            </option>
+        {% endfor %}
+    </select>
+    <button type="submit">Search</button>
+</form>
+
+<div class="product-grid">
+    {% for product in products %}
+        <div class="product-card">
+            <a href="{{ url_for('product_detail', product_id=product.id) }}">
+                <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                <h3>{{ product.name }}</h3>
+            </a>
+            <p class="category-tag">{{ product.category }}</p>
+            <p class="price">Rs. {{ "%.2f"|format(product.price) }}</p>
+            {% if product.stock > 0 %}
+                <p class="stock-ok">In stock</p>
+            {% else %}
+                <p class="stock-out">Out of stock</p>
+            {% endif %}
+            <a class="btn" href="{{ url_for('product_detail', product_id=product.id) }}">View Product</a>
+        </div>
+    {% else %}
+        <p>No products found.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

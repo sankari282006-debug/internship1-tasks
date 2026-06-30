@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmed — CrimsonTix</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">CrimsonTix</div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/manage">My Bookings</a>
+    </div>
+  </nav>
+
+  <div class="success-page">
+    <div class="success-icon">success</div>
+    <h2>Booking Confirmed!</h2>
+    <p class="success-sub">Your seat in the dark is ready, {{ name }}.</p>
+
+    <div class="confirm-card">
+      <div class="confirm-row"><span>Booking ID</span><strong>#{{ booking_id }}</strong></div>
+      <div class="confirm-row"><span>Movie</span><strong>{{ show.title }}</strong></div>
+      <div class="confirm-row"><span>Theatre</span><strong>{{ show.theatre_name }}</strong></div>
+      <div class="confirm-row"><span>Date & Time</span><strong>{{ show.show_date }} — {{ show.show_time }}</strong></div>
+      <div class="confirm-row"><span>Seats</span><strong>{{ seats | join(', ') }}</strong></div>
+      <div class="confirm-row"><span>Email</span><strong>{{ email }}</strong></div>
+      <div class="confirm-row total-row"><span>Total Paid</span><strong>₹{{ total }}</strong></div>
+    </div>
+
+    <a href="/" class="btn-primary btn-large">Book Another Show</a>
+    <a href="/manage" class="btn-outline">View All Bookings</a>
+  </div>
+
+  <footer>
+    <p> CrimsonTix &mdash; Chennai's Darkest Cinema Experience</p>
+  </footer>
+</body>
+</html>

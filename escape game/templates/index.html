@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Galaxy Escape Room{% endblock %}
+
+{% block content %}
+
+<div class="card center">
+
+    <h1>GALAXY ESCAPE ROOM</h1>
+
+    <p style="font-size:18px;color:var(--text-light);margin-top:15px;">
+
+        Your spaceship has crashed in a mysterious galaxy.
+        Solve challenging puzzles, unlock secret passwords,
+        and escape before time runs out.
+
+    </p>
+
+    <br>
+
+    <a href="/login" class="btn btn-primary">
+         Start Playing
+    </a>
+
+    <a href="/leaderboard" class="btn btn-secondary">
+         Leaderboard
+    </a>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2>Game Features</h2>
+
+    <br>
+
+    <ul style="line-height:2;font-size:17px;">
+
+        <li>Beautiful Galaxy Theme</li>
+
+        <li>7 Puzzle Levels</li>
+
+        <li> Password Protected Stages</li>
+
+        <li>Live Timer</li>
+
+        <li> Hint System</li>
+
+        <li> SQLite Leaderboard</li>
+
+        <li> Score Calculation</li>
+
+        <li> Dark & Light Mode</li>
+
+    </ul>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2>How To Play</h2>
+
+    <br>
+
+    <ol style="line-height:2;font-size:17px;">
+
+        <li>Enter your commander name.</li>
+
+        <li>Solve the puzzle shown on each level.</li>
+
+        <li>Type the correct password.</li>
+
+        <li>Use hints only when necessary.</li>
+
+        <li>Complete all seven levels.</li>
+
+        <li>Finish in the shortest time.</li>
+
+        <li>Reach Rank S by using zero hints.</li>
+
+    </ol>
+
+</div>
+
+<br>
+
+<div class="card center">
+
+    <h2> Rank System</h2>
+
+    <br>
+
+    <table>
+
+        <tr>
+
+            <th>Rank</th>
+
+            <th>Hints Used</th>
+
+        </tr>
+
+        <tr>
+
+            <td>S</td>
+
+            <td>0</td>
+
+        </tr>
+
+        <tr>
+
+            <td>A</td>
+
+            <td>1 - 2</td>
+
+        </tr>
+
+        <tr>
+
+            <td> B</td>
+
+            <td>3 - 4</td>
+
+        </tr>
+
+        <tr>
+
+            <td> C</td>
+
+            <td>5+</td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+<br>
+
+<div class="card center">
+
+    <h2> Ready For The Mission?</h2>
+
+    <p style="margin:20px 0;">
+
+        Challenge your brain, solve every puzzle,
+        and become the greatest space explorer.
+
+    </p>
+
+    <a href="/login" class="btn btn-primary">
+
+        Start Mission
+
+    </a>
+
+</div>
+
+{% endblock %}

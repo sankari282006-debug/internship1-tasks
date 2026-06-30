@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='static.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Edit Student</h2>
+
+    <form method="POST">
+
+        Name:
+        <input type="text" name="name"
+               value="{{ student.name }}" required>
+
+        Age:
+        <input type="number" name="age"
+               value="{{ student.age }}" required>
+
+        Class:
+        <input type="text" name="class"
+               value="{{ student.class }}">
+
+        Roll Number:
+        <input type="text" name="roll_number"
+               value="{{ student.roll_number }}" required>
+
+        Contact:
+        <input type="text" name="contact"
+               value="{{ student.contact }}">
+
+        <input type="submit" value="Update Student">
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="glass-card p-5">
+
+                <h2 class="text-center mb-4">
+                     Add Exam
+                </h2>
+
+                <form action="/add_exam" method="POST">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Select Subject
+                        </label>
+
+                        <select
+                            name="subject"
+                            class="form-select"
+                            required>
+
+                            <option value="">
+                                -- Select Subject --
+                            </option>
+
+                            {% for subject in subjects %}
+
+                            <option value="{{ subject.id }}">
+                                {{ subject.name }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Exam Date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="exam_date"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="text-center">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary">
+
+                            Save Exam
+
+                        </button>
+
+                        <a
+                            href="/exams"
+                            class="btn btn-secondary">
+
+                             Back
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

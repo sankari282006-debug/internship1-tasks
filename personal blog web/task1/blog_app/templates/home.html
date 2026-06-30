@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Blooming Pages - Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1 class="hero-title"><em>welcome to Inner thoughts</em></h1>
+  <p class="hero-sub">Your cozy conner to share ur inner feelings</p>
+</section>
+
+<section class="posts-grid">
+  {% if posts %}
+    {% for post in posts %}
+    <article class="post-card">
+      {% if post['image_filename'] %}
+        <div class="card-img-wrap">
+          <img src="{{ url_for('static', filename='uploads/' ~ post['image_filename']) }}" alt="{{ post['title'] }}" class="card-img">
+        </div>
+      {% else %}
+        <div class="card-img-placeholder"></div>
+      {% endif %}
+      <div class="card-body">
+        <span class="card-date">{{ post['created_at'][:10] }}</span>
+        <h2 class="card-title">{{ post['title'] }}</h2>
+        <p class="card-excerpt">{{ post['content'][:120] }}{% if post['content']|length > 120 %}...{% endif %}</p>
+        <a href="{{ url_for('view_post', post_id=post['id']) }}" class="btn btn-primary">Read More</a>
+      </div>
+    </article>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">
+      <h2>No posts yet</h2>
+      <p>Your blog is a blank canvas. Start writing!</p>
+      <a href="{{ url_for('add_post') }}" class="btn btn-primary">Write your first post</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

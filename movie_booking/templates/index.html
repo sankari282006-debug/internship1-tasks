@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrimsonTix — Book Your Show</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Crimsontix</div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/manage">My Bookings</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1><em>my tickets</em></h1>
+    <p>Book your seat before the darkness claims it.</p>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for cat, msg in messages %}
+        <div class="flash {{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="section-title">Now Showing</div>
+
+  <div class="movies-grid">
+    {% for movie in movies %}
+    <div class="movie-card">
+      <div class="movie-badge">{{ movie.rating }}</div>
+      <div class="movie-poster">🎬</div>
+      <div class="movie-info">
+        <h3>{{ movie.title }}</h3>
+        <div class="movie-meta">
+          <span class="tag">{{ movie.genre }}</span>
+          <span class="tag">{{ movie.language }}</span>
+          <span class="tag">{{ movie.duration }} min</span>
+        </div>
+        <p class="movie-desc">{{ movie.description }}</p>
+        <a href="/movie/{{ movie.id }}" class="btn-primary">Book Now</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <footer>
+    <p>CrimsonTix &mdash; Chennai's Darkest Cinema Experience</p>
+  </footer>
+</body>
+</html>

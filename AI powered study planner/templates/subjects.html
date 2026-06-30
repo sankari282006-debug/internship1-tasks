@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Manage Subjects</h2>
+
+        <a href="/add_subject" class="btn btn-success">
+            Add Subject
+        </a>
+
+    </div>
+
+    <div class="mb-4">
+
+        <input
+            type="text"
+            id="searchInput"
+            class="form-control"
+            placeholder="🔍 Search Subject">
+
+    </div>
+
+    {% if subjects %}
+
+    <table class="table table-hover table-dark align-middle" id="subjectTable">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Subject</th>
+                <th>Difficulty</th>
+                <th>Priority</th>
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for subject in subjects %}
+
+            <tr>
+
+                <td>{{ subject.id }}</td>
+
+                <td>{{ subject.name }}</td>
+
+                <td>
+
+                    {% if subject.difficulty=="Hard" %}
+                     Hard
+                    {% elif subject.difficulty=="Medium" %}
+                     Medium
+                    {% else %}
+                     Easy
+                    {% endif %}
+
+                </td>
+
+                <td>{{ subject.priority }}</td>
+
+                <td>
+
+                    <a href="/edit_subject/{{ subject.id }}"
+                       class="btn btn-warning btn-sm">
+                         Edit
+                    </a>
+
+                    <a href="/delete_subject/{{ subject.id }}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete this subject?')">
+                         Delete
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <div class="alert alert-info">
+
+        No subjects added yet.
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script>
+
+document.getElementById("searchInput").addEventListener("keyup", function() {
+
+let value = this.value.toLowerCase();
+
+let rows = document.querySelectorAll("#subjectTable tbody tr");
+
+rows.forEach(function(row){
+
+row.style.display =
+row.innerText.toLowerCase().includes(value)
+? ""
+: "none";
+
+});
+
+});
+
+</script>
+
+{% endblock %}

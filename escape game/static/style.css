@@ -1,0 +1,700 @@
+/* ===========================
+   Google Fonts
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ===========================
+   Root Colors
+=========================== */
+
+:root{
+
+    --bg:#060816;
+    --card:rgba(16,22,48,.78);
+    --primary:#7c3aed;
+    --secondary:#00e5ff;
+    --gold:#ffd54f;
+    --success:#00e676;
+    --danger:#ff5252;
+    --text:#ffffff;
+    --text-light:#c7d2fe;
+    --border:rgba(255,255,255,.12);
+
+}
+
+.light{
+
+    --bg:#eef5ff;
+    --card:rgba(255,255,255,.95);
+    --primary:#5b21b6;
+    --secondary:#2563eb;
+    --gold:#f59e0b;
+    --success:#059669;
+    --danger:#dc2626;
+    --text:#111827;
+    --text-light:#475569;
+    --border:#d1d5db;
+
+}
+
+/* ===========================
+   Reset
+=========================== */
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    min-height:100vh;
+
+}
+
+/* ===========================
+   Galaxy Background
+=========================== */
+
+body::before{
+
+    content:"";
+    position:fixed;
+    inset:0;
+    background:url("../images/galaxy.jpg") center/cover no-repeat;
+    opacity:.28;
+    z-index:-2;
+
+}
+
+body::after{
+
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top,#7c3aed55,transparent 45%),
+    radial-gradient(circle at bottom,#00bcd455,transparent 45%);
+    z-index:-1;
+
+}
+
+/* ===========================
+   Navbar
+=========================== */
+
+nav{
+
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 60px;
+
+    background:rgba(8,10,30,.85);
+
+    backdrop-filter:blur(12px);
+
+    border-bottom:1px solid var(--border);
+
+}
+
+.logo{
+
+    font-family:'Orbitron',sans-serif;
+
+    font-size:28px;
+
+    color:var(--secondary);
+
+    font-weight:bold;
+
+    letter-spacing:2px;
+
+}
+
+nav ul{
+
+    display:flex;
+
+    list-style:none;
+
+    gap:25px;
+
+}
+
+nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+nav a:hover{
+
+    color:var(--secondary);
+
+}
+
+/* ===========================
+   Main Container
+=========================== */
+
+.container{
+
+    width:92%;
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:40px 20px;
+
+}
+
+/* ===========================
+   Glass Card
+=========================== */
+
+.card{
+
+    background:var(--card);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid var(--border);
+
+    border-radius:22px;
+
+    padding:35px;
+
+    margin-bottom:25px;
+
+    box-shadow:0 0 30px rgba(0,229,255,.12);
+
+}
+
+/* ===========================
+   Headings
+=========================== */
+
+h1,h2,h3{
+
+    font-family:'Orbitron',sans-serif;
+
+    margin-bottom:15px;
+
+}
+
+h1{
+
+    font-size:42px;
+
+    color:var(--secondary);
+
+}
+
+h2{
+
+    color:var(--gold);
+
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+.btn{
+
+    display:inline-block;
+
+    padding:14px 28px;
+
+    border:none;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    text-decoration:none;
+
+    transition:.35s;
+
+    font-weight:600;
+
+}
+
+.btn-primary{
+
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+
+    color:white;
+
+}
+
+.btn-primary:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 0 20px var(--secondary);
+
+}
+
+.btn-danger{
+
+    background:var(--danger);
+
+    color:white;
+
+}
+
+.btn-success{
+
+    background:var(--success);
+
+    color:white;
+
+}
+
+.btn-secondary{
+
+    background:transparent;
+
+    border:2px solid var(--secondary);
+
+    color:var(--secondary);
+
+}
+
+.btn-secondary:hover{
+
+    background:var(--secondary);
+
+    color:#000;
+
+}
+
+/* ===========================
+   Inputs
+=========================== */
+
+input{
+
+    width:100%;
+
+    padding:15px;
+
+    margin:15px 0;
+
+    border-radius:12px;
+
+    border:1px solid var(--border);
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    outline:none;
+
+    font-size:16px;
+
+}
+
+input:focus{
+
+    border-color:var(--secondary);
+
+    box-shadow:0 0 15px var(--secondary);
+
+}
+
+/* ===========================
+   Utility Classes
+=========================== */
+
+.center{
+
+    text-align:center;
+
+}
+
+.mt-2{
+
+    margin-top:20px;
+
+}
+
+.mt-3{
+
+    margin-top:30px;
+
+}
+
+.mb-2{
+
+    margin-bottom:20px;
+
+}
+/* ===========================
+   Timer & HUD
+=========================== */
+
+.game-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+
+}
+
+.timer{
+
+    font-family:'Orbitron',sans-serif;
+    font-size:30px;
+    color:var(--gold);
+    background:rgba(255,255,255,.08);
+    padding:12px 20px;
+    border-radius:15px;
+    border:1px solid var(--border);
+
+}
+
+.level-badge{
+
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    padding:10px 20px;
+    border-radius:30px;
+    font-weight:bold;
+
+}
+
+/* ===========================
+   Progress Bar
+=========================== */
+
+.progress{
+
+    width:100%;
+    height:18px;
+    background:#1e293b;
+    border-radius:30px;
+    overflow:hidden;
+    margin:25px 0;
+
+}
+
+.progress-bar{
+
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#7c3aed,#00e5ff);
+    border-radius:30px;
+    transition:.5s;
+
+}
+
+/* ===========================
+   Puzzle Box
+=========================== */
+
+.question-box{
+
+    background:rgba(255,255,255,.05);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:30px;
+    margin:25px 0;
+
+}
+
+.question-box h2{
+
+    color:var(--secondary);
+
+}
+
+.question{
+
+    font-size:20px;
+    line-height:1.8;
+
+}
+
+/* ===========================
+   Hint Box
+=========================== */
+
+.hint{
+
+    background:rgba(255,213,79,.12);
+    border-left:5px solid var(--gold);
+    padding:15px;
+    border-radius:10px;
+    margin:20px 0;
+
+}
+
+/* ===========================
+   Leaderboard
+=========================== */
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+
+}
+
+table th{
+
+    background:var(--primary);
+    padding:15px;
+
+}
+
+table td{
+
+    padding:14px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+table tr:hover{
+
+    background:rgba(255,255,255,.05);
+
+}
+
+/* ===========================
+   Mission Complete
+=========================== */
+
+.complete{
+
+    text-align:center;
+    padding:50px 20px;
+
+}
+
+.complete h1{
+
+    font-size:50px;
+    color:var(--success);
+
+}
+
+.score{
+
+    font-size:60px;
+    color:var(--gold);
+    font-family:'Orbitron',sans-serif;
+    margin:20px 0;
+
+}
+
+/* ===========================
+   Footer
+=========================== */
+
+footer{
+
+    text-align:center;
+    padding:30px;
+    color:var(--text-light);
+
+}
+
+/* ===========================
+   Floating Animation
+=========================== */
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+.card{
+
+    animation:float 5s ease-in-out infinite;
+
+}
+
+/* ===========================
+   Glow Animation
+=========================== */
+
+@keyframes glow{
+
+0%{
+
+box-shadow:0 0 10px #00e5ff;
+
+}
+
+50%{
+
+box-shadow:0 0 30px #7c3aed;
+
+}
+
+100%{
+
+box-shadow:0 0 10px #00e5ff;
+
+}
+
+}
+
+.btn-primary{
+
+    animation:glow 3s infinite;
+
+}
+
+/* ===========================
+   Twinkling Stars
+=========================== */
+
+.stars{
+
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+    background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 1px, transparent 1px);
+    background-size:60px 60px;
+    background-position:0 0,30px 30px;
+    opacity:.35;
+    animation:twinkle 6s infinite;
+
+}
+
+@keyframes twinkle{
+
+0%{
+
+opacity:.2;
+
+}
+
+50%{
+
+opacity:.5;
+
+}
+
+100%{
+
+opacity:.2;
+
+}
+
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media(max-width:768px){
+
+nav{
+
+flex-direction:column;
+padding:20px;
+
+}
+
+nav ul{
+
+margin-top:15px;
+flex-direction:column;
+text-align:center;
+
+}
+
+.game-header{
+
+flex-direction:column;
+
+}
+
+.timer{
+
+font-size:24px;
+
+}
+
+.card{
+
+padding:25px;
+
+}
+
+h1{
+
+font-size:32px;
+
+}
+
+.question{
+
+font-size:17px;
+
+}
+
+.btn{
+
+width:100%;
+margin-top:10px;
+
+}
+
+table{
+
+font-size:14px;
+
+}
+
+}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Checkout - ShopEasy{% endblock %}
+{% block content %}
+
+<h2>Checkout</h2>
+
+<div class="checkout-summary">
+    <h3>Order Summary</h3>
+    <ul>
+        {% for item in items %}
+            <li>{{ item.name }} x {{ item.quantity }} = Rs. {{ "%.2f"|format(item.price * item.quantity) }}</li>
+        {% endfor %}
+    </ul>
+    <h3>Total: Rs. {{ "%.2f"|format(total) }}</h3>
+</div>
+
+<form method="POST" class="checkout-form">
+    <label for="address">Delivery Address</label>
+    <textarea name="address" id="address" rows="4" required placeholder="Enter your full delivery address"></textarea>
+    <button type="submit" class="btn">Continue to Payment</button>
+</form>
+
+{% endblock %}

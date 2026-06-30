@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='static.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Student Management System</h1>
+    <div class="button-group">
+    <a href="/add" class="btn">Add Student</a>
+    <a href="/search" class="btn">Search Student</a>
+</div>
+
+    <h2>All Students</h2>
+    <ul>
+        {% for s in students %}
+            <li>
+                {{ s.name }} ({{ s.roll_number }}) 
+                <a href="/details/{{ s.id }}">Details</a>|
+                <a href="/edit/{{ s.id }}">Edit</a> |
+                <a href="/delete/{{ s.id }}">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+</body>
+</html>

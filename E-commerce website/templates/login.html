@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Login - ShopEasy{% endblock %}
+{% block content %}
+
+<h2>Login</h2>
+<form method="POST" class="auth-form">
+    <label for="email">Email</label>
+    <input type="email" name="email" id="email" required>
+
+    <label for="password">Password</label>
+    <input type="password" name="password" id="password" required>
+
+    <button type="submit" class="btn">Login</button>
+</form>
+<p>New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+<p class="payment-note">Admin demo login: admin@shop.com / admin123</p>
+
+{% endblock %}

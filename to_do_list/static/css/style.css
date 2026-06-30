@@ -1,0 +1,195 @@
+
+        body{
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            background-color: whitesmoke;
+        }
+        h1,
+        h2{
+            text-align: center;
+        }
+
+        .input-container{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #input-todo{
+            width: 250px;
+            height: 25px;
+            font-size: 1.25rem;
+        }
+
+        #add-todo {
+            height:40px;
+            width:40px; 
+            border-radius:20px;
+            border:none;
+            background-color:rgb(136, 106, 247);
+            font-size:1.5rem;
+            cursor:pointer;
+
+        }
+
+        .todo-contaner {
+            width:80vw;
+            margin:none;
+            display:flex;
+            flex-direction:column;
+            gap: 25px;
+        }
+
+        .todo {
+            background-color: rgb(177, 184, 247);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 1.2rem;
+            width: 500px;
+            margin: 10px auto;
+
+        }
+
+        .actions>form{
+            display: inline;
+        }
+
+        .actions > form > button {
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            background-color: rgb(76, 23, 199);
+            color: beige;
+            border: none;
+            padding: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 10px;
+
+        }
+         
+
+        #search{
+    width:250px;
+    height: 25;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    margin:15px auto;
+    background:#ede9fe;
+    display: block;
+
+}
+    
+.todo p{
+    font-size:18px;
+    font-weight:bold;
+    color:#4c1d95;
+    margin:0;
+}
+
+.edit-container{
+    width:400px;
+    margin:100px auto;
+    text-align:center;
+}
+
+.edit-container h1{
+    color:#6c63ff;
+    margin-bottom:30px;
+}
+
+.edit-input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#f4f4ff;
+    font-size:18px;
+    margin-bottom:20px;
+}
+
+.save-btn{
+    background:#6c63ff;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.save-btn:hover{
+    transform:scale(1.05);
+}
+
+.back-btn{
+    display:block;
+    margin-top:20px;
+    text-decoration:none;
+    color:#6c63ff;
+    font-weight:bold;
+}
+
+
+.popup{
+
+    display:none;
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:
+    rgba(0,0,0,0.5);
+}
+
+.popup-content{
+
+    background:white;
+
+    width:350px;
+
+    margin:150px auto;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    text-align:center;
+}
+
+#close-btn{
+
+    float:right;
+
+    cursor:pointer;
+
+    font-size:22px;
+}
+
+.description-box{
+    width: 250px;
+    height: 40px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+#input-todo,
+input[name="description"]{
+    width: 250px;
+    height: 40px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+}

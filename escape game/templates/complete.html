@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Mission Complete{% endblock %}
+
+{% block content %}
+
+<div class="complete">
+
+    <div class="card success">
+
+        <h1> MISSION COMPLETE </h1>
+
+        <br>
+
+        <h2>
+            Congratulations,
+            {{ username }}!
+        </h2>
+
+        <br>
+
+        <p>
+
+            You successfully escaped the galaxy.
+
+        </p>
+
+        <br>
+
+        <div class="score">
+
+             {{ score }}
+
+        </div>
+
+        <h3>Total Time</h3>
+
+        <h2>
+
+            {{ "%02d"|format(mins) }} :
+            {{ "%02d"|format(secs) }}
+
+        </h2>
+
+        <br>
+
+        <h3>Hints Used</h3>
+
+        <h2>
+
+            {{ hints }}
+
+        </h2>
+
+        <br>
+
+        <h3>Your Rank</h3>
+
+        <h1>
+
+            {% if hints == 0 %}
+                 S
+            {% elif hints <= 2 %}
+                 A
+            {% elif hints <= 4 %}
+                 B
+            {% else %}
+                 C
+            {% endif %}
+
+        </h1>
+
+        <br>
+
+        <a
+            href="/restart"
+            class="btn btn-primary">
+
+            Play Again
+
+        </a>
+
+        <a
+            href="/leaderboard"
+            class="btn btn-secondary">
+
+             Leaderboard
+
+        </a>
+
+    </div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2 style="text-align:center;">
+
+        Top Players
+
+    </h2>
+
+    <br>
+
+    <table>
+
+        <tr>
+
+            <th>Rank</th>
+
+            <th>Commander</th>
+
+            <th>Score</th>
+
+            <th>Time</th>
+
+            <th>Hints</th>
+
+        </tr>
+
+        {% for row in leaderboard %}
+
+        <tr>
+
+            <td>
+
+                {{ loop.index }}
+
+            </td>
+
+            <td>
+
+                {% if row["username"] == username %}
+
+                    <b style="color:var(--secondary);">
+
+                        {{ row["username"] }}
+                        (You)
+
+                    </b>
+
+                {% else %}
+
+                    {{ row["username"] }}
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {{ row["score"] }}
+
+            </td>
+
+            <td>
+
+                {{ row["total_time"] }} sec
+
+            </td>
+
+            <td>
+
+                {{ row["hints"] }}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

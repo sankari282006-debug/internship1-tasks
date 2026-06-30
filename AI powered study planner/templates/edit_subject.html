@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="glass-card p-5">
+
+                <h2 class="text-center mb-4">
+                     Edit Subject
+                </h2>
+
+                <form action="/edit_subject/{{ subject.id }}" method="POST">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Subject Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            class="form-control"
+                            value="{{ subject.name }}"
+                            required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Difficulty
+                        </label>
+
+                        <select
+                            name="difficulty"
+                            class="form-select"
+                            required>
+
+                            <option value="Easy"
+                            {% if subject.difficulty=="Easy" %}selected{% endif %}>
+                             Easy
+                            </option>
+
+                            <option value="Medium"
+                            {% if subject.difficulty=="Medium" %}selected{% endif %}>
+                             Medium
+                            </option>
+
+                            <option value="Hard"
+                            {% if subject.difficulty=="Hard" %}selected{% endif %}>
+                             Hard
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Priority
+                        </label>
+
+                        <select
+                            name="priority"
+                            class="form-select"
+                            required>
+
+                            {% for i in range(1,6) %}
+
+                            <option value="{{ i }}"
+                            {% if subject.priority==i %}selected{% endif %}>
+
+                            {{ i }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="text-center">
+
+                        <button
+                            type="submit"
+                            class="btn btn-warning">
+
+                             Update Subject
+
+                        </button>
+
+                        <a
+                            href="/subjects"
+                            class="btn btn-secondary">
+
+                             Back
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

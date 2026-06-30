@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Admin - Orders{% endblock %}
+{% block content %}
+
+<h2>All Orders (Admin)</h2>
+
+<table class="cart-table">
+    <tr>
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>Total</th>
+        <th>Payment</th>
+        <th>Status</th>
+        <th>Update Status</th>
+    </tr>
+    {% for order in orders %}
+    <tr>
+        <td>#{{ order.id }}</td>
+        <td>{{ order.customer_name }} ({{ order.email }})</td>
+        <td>Rs. {{ "%.2f"|format(order.total_amount) }}</td>
+        <td>{{ order.payment_status }}</td>
+        <td>{{ order.status }}</td>
+        <td>
+            <form method="POST" action="{{ url_for('update_order_status', order_id=order.id) }}" class="status-form">
+                <select name="status">
+                    <option value="Placed" {% if order.status == "Placed" %}selected{% endif %}>Placed</option>
+                    <option value="Shipped" {% if order.status == "Shipped" %}selected{% endif %}>Shipped</option>
+                    <option value="Delivered" {% if order.status == "Delivered" %}selected{% endif %}>Delivered</option>
+                    <option value="Cancelled" {% if order.status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+                </select>
+                <button type="submit">Update</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

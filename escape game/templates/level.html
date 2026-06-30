@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Level {{ level }}{% endblock %}
+
+{% block content %}
+
+<div class="game-header">
+
+    <div class="level-badge">
+         Level {{ level }} / {{ total }}
+    </div>
+
+    <div class="timer">
+
+    <span
+        id="timer"
+        data-mins="{{ mins }}"
+        data-secs="{{ secs }}">
+
+        {{ "%02d"|format(mins) }}:{{ "%02d"|format(secs) }}
+
+    </span>
+
+</div>
+</div>
+
+<div class="progress">
+
+    <div
+        id="progress-bar"
+        class="progress-bar"
+        data-level="{{ level }}"
+        data-total="{{ total }}">
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h2>{{ puzzle.title }}</h2>
+
+    <div class="question-box">
+
+        <p class="question">
+
+            {{ puzzle.question }}
+
+        </p>
+
+    </div>
+
+    {% if message %}
+
+    <div class="card wrong">
+
+        <p style="color:red; text-align:center; font-weight:bold;">
+
+            {{ message }}
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="answer"
+            placeholder="Enter Password..."
+            autocomplete="off"
+            required>
+
+        <br><br>
+
+        <button
+            class="btn btn-primary"
+            type="submit">
+
+             Unlock Level
+
+        </button>
+
+    </form>
+
+    <br>
+
+    <a
+        href="/hint"
+        class="btn btn-secondary">
+
+         Use Hint ({{ hints }})
+
+    </a>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2>Mission Status</h2>
+
+    <br>
+
+    <table>
+
+        <tr>
+
+            <th>Current Level</th>
+
+            <td>{{ level }}</td>
+
+        </tr>
+
+        <tr>
+
+            <th>Total Levels</th>
+
+            <td>{{ total }}</td>
+
+        </tr>
+
+        <tr>
+
+            <th>Hints Used</th>
+
+            <td>{{ hints }}</td>
+
+        </tr>
+
+        <tr>
+
+            <th>Mission</th>
+
+            <td>Escape The Galaxy </td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+{% endblock %}

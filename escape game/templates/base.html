@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+ 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Galaxy Escape Room{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<nav>
+
+    <div class="logo">
+        Galaxy Escape
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="/">Home</a>
+        </li>
+
+        <li>
+            <a href="/leaderboard">Leaderboard</a>
+        </li>
+
+        {% if session.get("username") %}
+
+        <li>
+
+            <a href="/level">
+                Play
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="/logout">
+                Logout
+            </a>
+
+        </li>
+
+        {% else %}
+
+        <li>
+
+            <a href="/login">
+                Login
+            </a>
+
+        </li>
+
+        {% endif %}
+
+    </ul>
+
+    <button
+        id="theme-btn"
+        class="btn btn-secondary">
+
+         Theme
+
+    </button>
+
+</nav>
+
+<div class="container">
+
+{% with messages = get_flashed_messages() %}
+
+{% if messages %}
+
+{% for message in messages %}
+
+<div class="card">
+
+    <p style="color:var(--gold);
+              text-align:center;
+              font-weight:bold;">
+
+        {{ message }}
+
+    </p>
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+{% endwith %}
+
+{% block content %}
+
+{% endblock %}
+
+</div>
+
+<footer>
+
+    <p>
+
+         Galaxy Escape Room |
+        Flask + SQLite |
+        Internship Project © 2026
+
+    </p>
+
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LET'S BE PRODUCTIVE</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <h1>To do list</h1>
+
+    <!-- Add Task -->
+    <form action="{{ url_for('home') }}"
+          method="POST"
+          class="input-container">
+
+        <input type="text"
+               name="todo_name"
+               id="input-todo"
+               placeholder="Enter the task"
+               required
+               class="description-box">
+
+        <input type="text"
+               name="description"
+               placeholder="Enter description"
+               class="description-box">
+
+        <button type="submit" id="add-todo">
+            +
+        </button>
+
+    </form>
+
+    <!-- Search -->
+    <form method="GET" action="/">
+        <input type="text"
+               name="search"
+               id="search"
+               placeholder="Search tasks">
+    </form>
+
+    <h2>Todo</h2>
+
+    <div class="todo-container">
+
+{% if tasks|length == 0 %}
+
+<div class="todo">
+    <p>No task found </p>
+    <a href="/">Back Home</a>
+</div>
+
+{% endif %}
+
+{% for task in tasks %}
+
+        <div class="todo">
+
+           <div class="task-left">
+
+    <a href="/complete/{{ task[0] }}">
+
+        {% if task[2] == 1 %}
+            ☑
+        {% else %}
+            ☐
+        {% endif %}
+
+    </a>
+
+    {% if task[2] == 1 %}
+        <p style="text-decoration: line-through; color: green;">
+            {{ task[1] }}
+        </p>
+    {% else %}
+        <p>
+            {{ task[1] }}
+        </p>
+    {% endif %}
+
+</div>
+
+            <div class="actions">
+
+                  <a href="#"
+                 class="detail-btn"
+                 data-task="{{ task[1] }}"
+                 data-description="{{ task[2] }}"
+                 data-date="{{ task[3] }}">
+                 details
+                 </a>  
+
+                <a href="/edit/{{ task[0] }}">
+                    Edit
+                </a>
+
+                <a href="/delete/{{ task[0] }}">
+                    Delete
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div id="popup" class="popup">
+
+    <div class="popup-content">
+
+        <span id="close-btn">
+            ✖
+        </span>
+
+        <h2>Task Details</h2>
+
+        <p id="popup-task"></p>
+
+        <p id="popup-description"></p>
+        <p id="popup-date"></p>
+
+    
+
+    </div>
+
+</div>
+
+<script>
+
+const detailButtons = document.querySelectorAll(".detail-btn");
+const popup = document.getElementById("popup");
+
+const popupTask = document.getElementById("popup-task");
+const popupDescription = document.getElementById("popup-description");
+const popupDate = document.getElementById("popup-date");
+
+detailButtons.forEach(button => {
+
+    button.addEventListener("click", function(e){
+
+        e.preventDefault();
+
+        popupTask.innerText =
+            "Task : " + this.dataset.task;
+
+        popupDescription.innerText =
+            "Description : " + this.dataset.description;
+
+        popupDate.innerText =
+            "Created : " + this.dataset.date;
+
+        popup.style.display = "flex";
+    });
+
+});
+
+document.getElementById("close-btn")
+.addEventListener("click", function(){
+
+    popup.style.display = "none";
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Leaderboard{% endblock %}
+
+{% block content %}
+
+<div class="card center">
+
+    <h1>Galaxy Leaderboard</h1>
+
+    <p style="color:var(--text-light);">
+
+        The fastest commanders who escaped the galaxy.
+
+    </p>
+
+</div>
+
+<div class="card">
+
+    {% if leaderboard %}
+
+    <table>
+
+        <tr>
+
+            <th>Rank</th>
+
+            <th>Commander</th>
+
+            <th>Score</th>
+
+            <th>Time</th>
+
+            <th>Hints</th>
+
+            <th>Date</th>
+
+        </tr>
+
+        {% for row in leaderboard %}
+
+        <tr>
+
+            <td>
+
+                {% if loop.index == 1 %}
+                    
+                {% elif loop.index == 2 %}
+                    
+                {% elif loop.index == 3 %}
+                    
+                {% else %}
+                    {{ loop.index }}
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                <b>{{ row["username"] }}</b>
+
+            </td>
+
+            <td>
+
+                 {{ row["score"] }}
+
+            </td>
+
+            <td>
+
+                 {{ row["total_time"] }} sec
+
+            </td>
+
+            <td>
+
+                 {{ row["hints"] }}
+
+            </td>
+
+            <td>
+
+                {{ row["date_completed"] }}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <div class="center">
+
+        <h2>No Players Yet!</h2>
+
+        <p>
+
+            Complete the game to become the first commander on the leaderboard.
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<div class="center">
+
+    <a href="/" class="btn btn-secondary">
+
+         Home
+
+    </a>
+
+    <a href="/login" class="btn btn-primary">
+
+         Play Again
+
+    </a>
+
+</div>
+
+{% endblock %}

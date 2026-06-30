@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }} - ShopEasy{% endblock %}
+{% block content %}
+
+<h2>Order #{{ order.id }}</h2>
+<p>Status: <strong>{{ order.status }}</strong></p>
+<p>Payment: {{ order.payment_status }} ({{ order.payment_method }})</p>
+<p>Delivery Address: {{ order.address }}</p>
+<p>Placed on: {{ order.created_at }}</p>
+
+<table class="cart-table">
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+    </tr>
+    {% for item in items %}
+    <tr>
+        <td>{{ item.product_name }}</td>
+        <td>Rs. {{ "%.2f"|format(item.price) }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>Rs. {{ "%.2f"|format(item.price * item.quantity) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Total: Rs. {{ "%.2f"|format(order.total_amount) }}</h3>
+<a class="btn" href="{{ url_for('orders') }}">Back to Orders</a>
+
+{% endblock %}

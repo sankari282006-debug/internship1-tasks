@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings — CrimsonTix</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo"> CrimsonTix</div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/manage">My Bookings</a>
+    </div>
+  </nav>
+
+  <div class="section-title">All Bookings</div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for cat, msg in messages %}
+        <div class="flash {{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="manage-container">
+    {% if bookings %}
+      {% for b in bookings %}
+      <div class="booking-card">
+        <div class="booking-left">
+          <div class="booking-title">{{ b.title }}</div>
+          <div class="booking-meta">{{ b.theatre_name }} &bull; {{ b.show_date }} &bull; {{ b.show_time }}</div>
+          <div class="booking-meta">Seats: <strong>{{ b.seats }}</strong></div>
+          <div class="booking-meta">Booked by: {{ b.user_name }} ({{ b.user_email }})</div>
+        </div>
+        <div class="booking-right">
+          <div class="booking-amount">₹{{ b.total_amount }}</div>
+          <div class="booking-id">#{{ b.id }}</div>
+          <form action="/cancel/{{ b.id }}" method="POST" onsubmit="return confirm('Cancel this booking?')">
+            <button type="submit" class="btn-cancel">Cancel</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state">
+        <p>No bookings yet. The night is still young. </p>
+        <a href="/" class="btn-primary">Browse Movies</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <footer>
+    <p> CrimsonTix &mdash; Chennai's Darkest Cinema Experience</p>
+  </footer>
+</body>
+</html>

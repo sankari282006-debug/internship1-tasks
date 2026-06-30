@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Payment - ShopEasy{% endblock %}
+{% block content %}
+
+<h2>Payment</h2>
+<p class="payment-note">This is a demo checkout. No real payment gateway is connected.</p>
+
+<h3>Amount to pay: Rs. {{ "%.2f"|format(total) }}</h3>
+
+<form method="POST" class="payment-form">
+    <label for="payment_method">Payment Method</label>
+    <select name="payment_method" id="payment_method">
+        <option value="Mock UPI">UPI</option>
+        <option value="Mock Card">Credit / Debit Card</option>
+        <option value="Mock COD">Cash on Delivery</option>
+    </select>
+
+    <div class="payment-buttons">
+        <button type="submit" name="result" value="success" class="btn">Pay Now (Simulate Success)</button>
+        <button type="submit" name="result" value="fail" class="btn btn-secondary">Simulate Failure</button>
+    </div>
+</form>
+
+{% endblock %}

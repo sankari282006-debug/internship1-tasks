@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ movie.title }} — CrimsonTix</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">CrimsonTix</div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/manage">My Bookings</a>
+    </div>
+  </nav>
+
+  <div class="detail-hero">
+    <div class="detail-poster"></div>
+    <div class="detail-info">
+      <h1>{{ movie.title }}</h1>
+      <div class="movie-meta">
+        <span class="tag">{{ movie.genre }}</span>
+        <span class="tag">{{ movie.language }}</span>
+        <span class="tag">{{ movie.duration }} min</span>
+        <span class="tag rating-tag">{{ movie.rating }}</span>
+      </div>
+      <p class="movie-desc">{{ movie.description }}</p>
+    </div>
+  </div>
+
+  <div class="section-title">Select Show</div>
+
+  <div class="shows-container">
+    {% for show in shows %}
+    <div class="show-card">
+      <div class="show-left">
+        <div class="theatre-name">{{ show.theatre_name }}</div>
+        <div class="theatre-loc">{{ show.location }}</div>
+      </div>
+      <div class="show-right">
+        <div class="show-time">{{ show.show_time }}</div>
+        <div class="show-date">{{ show.show_date }}</div>
+        <div class="show-price">₹{{ show.price }}</div>
+        <a href="/select_seats/{{ show.id }}" class="btn-primary">Select Seats</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="back-link"><a href="/">← Back to Movies</a></div>
+
+  <footer>
+    <p>CrimsonTix &mdash; Chennai's Darkest Cinema Experience</p>
+  </footer>
+</body>
+</html>

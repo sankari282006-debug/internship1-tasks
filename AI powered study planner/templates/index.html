@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-lg-8">
+
+        <div class="glass-card p-4 mb-4">
+
+            <h2 class="mb-3">
+                 Welcome to AI Study Planner
+            </h2>
+
+            <p>
+                Organize your subjects, track your exams, and generate a smart study plan.
+            </p>
+
+            <a href="/planner" class="btn btn-primary mt-2">
+                 Generate AI Study Plan
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="glass-card text-center p-4">
+
+            <h4>Overall Progress</h4>
+
+
+            <div class="progress" style="height:25px;">
+
+    <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+         role="progressbar"
+         style="width: {{ progress }}%;">
+
+        {{ progress }}%
+
+    </div>
+
+</div>
+
+
+            
+
+
+            
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="row mt-4">
+
+    <div class="col-md-4">
+
+        <div class="glass-card p-4 text-center">
+
+            <h1>{{ subjects|length }}</h1>
+
+            <h5>Total Subjects</h5>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="glass-card p-4 text-center">
+
+            <h1>{{ exams|length }}</h1>
+
+            <h5>Upcoming Exams</h5>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="glass-card p-4 text-center">
+
+            <h1>{{ progress }}%</h1>
+
+            <h5>Completion</h5>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="glass-card mt-5 p-4">
+
+    <h3 class="mb-3">
+         Quote of the Day
+    </h3>
+
+    <blockquote>
+
+        "{{ quote }}"
+
+    </blockquote>
+
+</div>
+
+
+<div class="glass-card mt-5 p-4">
+
+    <h3 class="mb-4">
+        Upcoming Exams
+    </h3>
+
+    {% if exams %}
+
+    <table class="table table-dark table-hover">
+
+        <thead>
+
+            <tr>
+
+                <th>Subject</th>
+
+                <th>Exam Date</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for exam in exams %}
+
+            <tr>
+
+                <td>{{ exam.name }}</td>
+
+                <td>{{ exam.exam_date }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <p>No upcoming exams.</p>
+
+    {% endif %}
+
+</div>
+
+
+<div class="text-center mt-5">
+
+    <a href="/subjects" class="btn btn-success m-2">
+
+         Manage Subjects
+
+    </a>
+
+    <a href="/exams" class="btn btn-warning m-2">
+
+         Manage Exams
+
+    </a>
+
+    <a href="/planner" class="btn btn-info m-2">
+
+         AI Planner
+
+    </a>
+
+    <a href="/progress" class="btn btn-danger m-2">
+
+        Progress
+
+    </a>
+
+</div>
+
+{% endblock %}

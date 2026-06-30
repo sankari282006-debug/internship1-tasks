@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}New Post - Blooming Pages{% endblock %}
+
+{% block content %}
+<div class="form-page">
+  <div class="form-card">
+    <h1 class="form-title">New Blog Post</h1>
+    <p class="form-sub">Share something today</p>
+
+    <form method="POST" enctype="multipart/form-data" class="blog-form">
+      <div class="form-group">
+        <label for="title">Post Title</label>
+        <input type="text" id="title" name="title" placeholder="Enter your title..." required>
+      </div>
+
+      <div class="form-group">
+        <label for="content">Content</label>
+        <textarea id="content" name="content" rows="10" placeholder="Write your content here..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="image">Add an Image (optional)</label>
+        <div class="file-input-wrap">
+          <input type="file" id="image" name="image" accept="image/*" class="file-input">
+          <label for="image" class="file-label">Choose Image</label>
+          <span class="file-name" id="file-name-display">No file chosen</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a href="{{ url_for('home') }}" class="btn btn-ghost">Cancel</a>
+        <button type="submit" class="btn btn-primary">Publish Post</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.getElementById('image').addEventListener('change', function() {
+    const name = this.files[0] ? this.files[0].name : 'No file chosen';
+    document.getElementById('file-name-display').textContent = name;
+  });
+</script>
+{% endblock %}

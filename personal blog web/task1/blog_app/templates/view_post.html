@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ post['title'] }} - Blooming Pages{% endblock %}
+
+{% block content %}
+<div class="view-page">
+  <article class="post-full">
+    <div class="post-meta-top">
+      <a href="{{ url_for('home') }}" class="back-link">&larr; Back to all posts</a>
+      <span class="card-date">{{ post['created_at'][:10] }}</span>
+    </div>
+
+    <h1 class="post-full-title">{{ post['title'] }}</h1>
+
+    {% if post['updated_at'] != post['created_at'] %}
+      <p class="updated-note">Updated on {{ post['updated_at'][:10] }}</p>
+    {% endif %}
+
+    {% if post['image_filename'] %}
+      <div class="post-img-wrap">
+        <img src="{{ url_for('static', filename='uploads/' ~ post['image_filename']) }}" alt="{{ post['title'] }}" class="post-full-img">
+      </div>
+    {% endif %}
+
+    <div class="post-body">
+      {{ post['content'] | replace('\n', '<br>') | safe }}
+    </div>
+
+    <div class="post-actions">
+      <a href="{{ url_for('edit_post', post_id=post['id']) }}" class="btn btn-secondary">Edit Post</a>
+      <form method="POST" action="{{ url_for('delete_post', post_id=post['id']) }}" onsubmit="return confirm('Delete this post? This cannot be undone.');">
+        <button type="submit" class="btn btn-danger">Delete Post</button>
+      </form>
+    </div>
+  </article>
+</div>
+{% endblock %}
